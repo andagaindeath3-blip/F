@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exchanges | Fisher Protocol</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol Exchanges - Trade FISHER on 35+ exchanges">
+    <meta name="keywords" content="fisher, protocol, exchanges, trading, cex, dex">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Reown (WalletConnect) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/wallet">Wallet</a>
+                    <a href="/swap">Swap</a>
+                    <a href="/bridge">Bridge</a>
+                    <a href="/mining">Mining</a>
+                    <a href="/staking">Staking</a>
+                    <a href="/nft">NFT</a>
+                    <a href="/exchanges" class="active">Exchanges</a>
+                    <a href="/aggregator">Aggregator</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Reown Wallet Connect Button -->
+                <div class="wallet-wrapper">
+                    <button class="btn-connect" id="connectWalletBtn">
+                        <i class="fas fa-wallet"></i>
+                        <span id="walletStatus">Connect Wallet</span>
+                    </button>
+                    
+                    <div class="wallet-connected" id="walletConnected" style="display: none;">
+                        <img id="walletIcon" src="" alt="" class="wallet-icon-small">
+                        <span id="walletAddress"></span>
+                        <span id="walletBalance" class="wallet-balance"></span>
+                        <button class="wallet-disconnect" id="disconnectWalletBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Owner Banner (compact) -->
+    <div class="owner-banner" style="padding: 0.5rem 0;">
+        <div class="container">
+            <div class="owner-card" style="padding: 0.5rem 1rem;">
+                <div class="owner-info">
+                    <div class="address-list" style="flex-direction: row; gap: 1rem;">
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-bitcoin"></i>
+                            <code style="font-size: 0.7rem;">bc1ptyyym63gsr6x4nd...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-ethereum"></i>
+                            <code style="font-size: 0.7rem;">0x1F51415288f00e5...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Exchanges</h1>
+        <p class="page-subtitle">Trade FISHER on 35+ centralized and decentralized exchanges</p>
+        
+        <!-- Exchange Filters -->
+        <div class="pool-filters" style="margin-bottom: 2rem;">
+            <button class="filter-btn active" onclick="filterExchanges('all')">All Exchanges</button>
+            <button class="filter-btn" onclick="filterExchanges('cex')">Centralized (CEX)</button>
+            <button class="filter-btn" onclick="filterExchanges('dex')">Decentralized (DEX)</button>
+        </div>
+        
+        <!-- Exchanges Grid -->
+        <div class="exchanges-grid" id="exchangesGrid">
+            <!-- Binance -->
+            <div class="exchange-card" data-type="cex">
+                <div class="exchange-header">
+                    <div class="exchange-logo" style="background: #f0b90b; color: #000;">B</div>
+                    <div>
+                        <div class="exchange-name">Binance</div>
+                        <div class="exchange-type">Centralized Exchange (CEX)</div>
+                    </div>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Volume 24h</span>
+                        <span class="value">$76B</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">FISHER Pair</span>
+                        <span class="value">FISHER/USDT</span>
+                    </div>
+                </div>
+                <div class="exchange-pairs">
+                    <span class="pair-badge">FISHER/USDT</span>
+                    <span class="pair-badge">FISHER/BTC</span>
+                    <span class="pair-badge">FISHER/BNB</span>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Fee</span>
+                        <span class="value">0.1%</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">Our Fee</span>
+                        <span class="value">10%</span>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="window.open('https://www.binance.com', '_blank')">
+                    Trade on Binance
+                </button>
+            </div>
+            
+            <!-- Coinbase -->
+            <div class="exchange-card" data-type="cex">
+                <div class="exchange-header">
+                    <div class="exchange-logo" style="background: #0052ff; color: white;">C</div>
+                    <div>
+                        <div class="exchange-name">Coinbase</div>
+                        <div class="exchange-type">Centralized Exchange (CEX)</div>
+                    </div>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Volume 24h</span>
+                        <span class="value">$3.1B</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">FISHER Pair</span>
+                        <span class="value">FISHER/USD</span>
+                    </div>
+                </div>
+                <div class="exchange-pairs">
+                    <span class="pair-badge">FISHER/USD</span>
+                    <span class="pair-badge">FISHER/BTC</span>
+                    <span class="pair-badge">FISHER/ETH</span>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Fee</span>
+                        <span class="value">0.5%</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">Our Fee</span>
+                        <span class="value">10%</span>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="window.open('https://www.coinbase.com', '_blank')">
+                    Trade on Coinbase
+                </button>
+            </div>
+            
+            <!-- Kraken -->
+            <div class="exchange-card" data-type="cex">
+                <div class="exchange-header">
+                    <div class="exchange-logo" style="background: #5844b4; color: white;">K</div>
+                    <div>
+                        <div class="exchange-name">Kraken</div>
+                        <div class="exchange-type">Centralized Exchange (CEX)</div>
+                    </div>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Volume 24h</span>
+                        <span class="value">$1.5B</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">FISHER Pair</span>
+                        <span class="value">FISHER/USD</span>
+                    </div>
+                </div>
+                <div class="exchange-pairs">
+                    <span class="pair-badge">FISHER/USD</span>
+                    <span class="pair-badge">FISHER/EUR</span>
+                    <span class="pair-badge">FISHER/BTC</span>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Fee</span>
+                        <span class="value">0.26%</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">Our Fee</span>
+                        <span class="value">10%</span>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="window.open('https://www.kraken.com', '_blank')">
+                    Trade on Kraken
+                </button>
+            </div>
+            
+            <!-- KuCoin -->
+            <div class="exchange-card" data-type="cex">
+                <div class="exchange-header">
+                    <div class="exchange-logo" style="background: #25aae2; color: white;">K</div>
+                    <div>
+                        <div class="exchange-name">KuCoin</div>
+                        <div class="exchange-type">Centralized Exchange (CEX)</div>
+                    </div>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Volume 24h</span>
+                        <span class="value">$2.2B</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">FISHER Pair</span>
+                        <span class="value">FISHER/USDT</span>
+                    </div>
+                </div>
+                <div class="exchange-pairs">
+                    <span class="pair-badge">FISHER/USDT</span>
+                    <span class="pair-badge">FISHER/BTC</span>
+                    <span class="pair-badge">FISHER/ETH</span>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Fee</span>
+                        <span class="value">0.1%</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">Our Fee</span>
+                        <span class="value">10%</span>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="window.open('https://www.kucoin.com', '_blank')">
+                    Trade on KuCoin
+                </button>
+            </div>
+            
+            <!-- Uniswap -->
+            <div class="exchange-card" data-type="dex">
+                <div class="exchange-header">
+                    <div class="exchange-logo" style="background: #ff007a; color: white;">U</div>
+                    <div>
+                        <div class="exchange-name">Uniswap</div>
+                        <div class="exchange-type">Decentralized Exchange (DEX)</div>
+                    </div>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Volume 24h</span>
+                        <span class="value">$1.5B</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">FISHER Pair</span>
+                        <span class="value">FISHER/ETH</span>
+                    </div>
+                </div>
+                <div class="exchange-pairs">
+                    <span class="pair-badge">FISHER/ETH</span>
+                    <span class="pair-badge">FISHER/USDT</span>
+                    <span class="pair-badge">FISHER/USDC</span>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Fee</span>
+                        <span class="value">0.3%</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">Our Fee</span>
+                        <span class="value">10%</span>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="window.open('https://app.uniswap.org', '_blank')">
+                    Trade on Uniswap
+                </button>
+            </div>
+            
+            <!-- PancakeSwap -->
+            <div class="exchange-card" data-type="dex">
+                <div class="exchange-header">
+                    <div class="exchange-logo" style="background: #633e9c; color: white;">P</div>
+                    <div>
+                        <div class="exchange-name">PancakeSwap</div>
+                        <div class="exchange-type">Decentralized Exchange (DEX)</div>
+                    </div>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Volume 24h</span>
+                        <span class="value">$800M</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">FISHER Pair</span>
+                        <span class="value">FISHER/BNB</span>
+                    </div>
+                </div>
+                <div class="exchange-pairs">
+                    <span class="pair-badge">FISHER/BNB</span>
+                    <span class="pair-badge">FISHER/BUSD</span>
+                    <span class="pair-badge">FISHER/CAKE</span>
+                </div>
+                <div class="exchange-stats">
+                    <div class="exchange-stat">
+                        <span class="label">Fee</span>
+                        <span class="value">0.25%</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">Our Fee</span>
+                        <span class="value">10%</span>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="window.open('https://pancakeswap.finance', '_blank')">
+                    Trade on PancakeSwap
+                </button>
+            </div>
+        </div>
+        
+        <!-- Best Price Section -->
+        <div style="margin-top: 3rem;">
+            <h2 class="section-title">Best Price</h2>
+            <div class="swap-card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem;">
+                    $666.42
+                </div>
+                <div style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Best price across all exchanges
+                </div>
+                <div class="exchange-stats" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="exchange-stat">
+                        <span class="label">Best Exchange</span>
+                        <span class="value">Binance</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">24h Change</span>
+                        <span class="value" style="color: var(--success);">+2.4%</span>
+                    </div>
+                    <div class="exchange-stat">
+                        <span class="label">Volume</span>
+                        <span class="value">$12.5M</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal" style="display: none;">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Загружается через JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <img src="/images/wallets/walletconnect.svg" alt="WalletConnect" style="height: 24px;">
+                <span>Powered by Reown</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <script src="/js/utils.js"></script>
+    <script src="/js/reown.js"></script>
+    <script src="/js/wallet-connector.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/exchanges.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swap | Fisher Protocol</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol Swap - Swap FISHER tokens with 10% fee to owner">
+    <meta name="keywords" content="fisher, protocol, swap, dex, tokens">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Reown (WalletConnect) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/wallet">Wallet</a>
+                    <a href="/swap" class="active">Swap</a>
+                    <a href="/bridge">Bridge</a>
+                    <a href="/mining">Mining</a>
+                    <a href="/staking">Staking</a>
+                    <a href="/nft">NFT</a>
+                    <a href="/exchanges">Exchanges</a>
+                    <a href="/aggregator">Aggregator</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Reown Wallet Connect Button -->
+                <div class="wallet-wrapper">
+                    <button class="btn-connect" id="connectWalletBtn">
+                        <i class="fas fa-wallet"></i>
+                        <span id="walletStatus">Connect Wallet</span>
+                    </button>
+                    
+                    <div class="wallet-connected" id="walletConnected" style="display: none;">
+                        <img id="walletIcon" src="" alt="" class="wallet-icon-small">
+                        <span id="walletAddress"></span>
+                        <span id="walletBalance" class="wallet-balance"></span>
+                        <button class="wallet-disconnect" id="disconnectWalletBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Owner Banner (compact) -->
+    <div class="owner-banner" style="padding: 0.5rem 0;">
+        <div class="container">
+            <div class="owner-card" style="padding: 0.5rem 1rem;">
+                <div class="owner-info">
+                    <div class="address-list" style="flex-direction: row; gap: 1rem;">
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-bitcoin"></i>
+                            <code style="font-size: 0.7rem;">bc1ptyyym63gsr6x4nd...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-ethereum"></i>
+                            <code style="font-size: 0.7rem;">0x1F51415288f00e5...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Swap</h1>
+        <p class="page-subtitle">Swap tokens with 10% fee to protocol owner</p>
+        
+        <div class="swap-container">
+            <!-- Swap Card -->
+            <div class="swap-card">
+                <div class="swap-header">
+                    <h3>Swap Tokens</h3>
+                    <span class="fee-badge">Fee: 10% → Owner</span>
+                </div>
+                
+                <div class="swap-from">
+                    <label>From</label>
+                    <div class="token-input">
+                        <input type="number" id="fromAmount" placeholder="0.0" value="100" oninput="calculateSwap()">
+                        <select id="fromToken" onchange="calculateSwap()">
+                            <option value="FISHER" selected>FISHER</option>
+                            <option value="BTC">BTC</option>
+                            <option value="ETH">ETH</option>
+                            <option value="BNB">BNB</option>
+                            <option value="SOL">SOL</option>
+                            <option value="USDT">USDT</option>
+                            <option value="USDC">USDC</option>
+                        </select>
+                    </div>
+                    <div class="balance" id="fromBalance">Balance: 0 FISHER</div>
+                </div>
+                
+                <div class="swap-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                    <button class="btn-small" onclick="swapTokens()" style="margin-left: 1rem;">
+                        <i class="fas fa-exchange-alt"></i> Swap
+                    </button>
+                </div>
+                
+                <div class="swap-to">
+                    <label>To (estimated)</label>
+                    <div class="token-input">
+                        <input type="number" id="toAmount" placeholder="0.0" readonly>
+                        <select id="toToken" onchange="calculateSwap()">
+                            <option value="ETH">ETH</option>
+                            <option value="BTC">BTC</option>
+                            <option value="BNB">BNB</option>
+                            <option value="SOL">SOL</option>
+                            <option value="USDT">USDT</option>
+                            <option value="USDC">USDC</option>
+                        </select>
+                    </div>
+                    <div class="balance" id="toBalance">Balance: 0</div>
+                </div>
+                
+                <div class="swap-info">
+                    <div class="info-row">
+                        <span>Rate:</span>
+                        <span id="rate">1 FISHER = 0.00019 ETH</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Fee (10%):</span>
+                        <span id="feeAmount">10 FISHER</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Minimum received:</span>
+                        <span id="minReceived">0.0169 ETH</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Price impact:</span>
+                        <span id="priceImpact">0.05%</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Slippage tolerance:</span>
+                        <span>0.5%</span>
+                    </div>
+                    <div class="info-row highlight">
+                        <span>You receive:</span>
+                        <span id="receiveAmount">0.0171 ETH</span>
+                    </div>
+                    <div class="info-row owner">
+                        <span>Fee goes to:</span>
+                        <span class="owner-address">0x1F5141...B3Dd8</span>
+                    </div>
+                </div>
+                
+                <button class="btn-primary btn-large" id="swapBtn" onclick="executeSwap()">
+                    Connect Wallet to Swap
+                </button>
+            </div>
+            
+            <!-- Pools Sidebar -->
+            <div class="pools-sidebar">
+                <h3>Top Liquidity Pools</h3>
+                <div id="topPools" class="pools-list">
+                    <!-- Loaded via JavaScript -->
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Pool Stats</h3>
+                <div class="swap-info" style="margin-top: 1rem;">
+                    <div class="info-row">
+                        <span>Total pools:</span>
+                        <span id="totalPools">50+</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Total liquidity:</span>
+                        <span id="totalLiquidity">$125M</span>
+                    </div>
+                    <div class="info-row">
+                        <span>24h volume:</span>
+                        <span id="totalVolume">$2.5M</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal" style="display: none;">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Загружается через JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <img src="/images/wallets/walletconnect.svg" alt="WalletConnect" style="height: 24px;">
+                <span>Powered by Reown</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <script src="/js/utils.js"></script>
+    <script src="/js/reown.js"></script>
+    <script src="/js/wallet-connector.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/swap.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staking | Fisher Protocol</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol Staking - Stake FISHER tokens for 0.13% daily rewards">
+    <meta name="keywords" content="fisher, protocol, staking, rewards, defi">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Reown (WalletConnect) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/wallet">Wallet</a>
+                    <a href="/swap">Swap</a>
+                    <a href="/bridge">Bridge</a>
+                    <a href="/mining">Mining</a>
+                    <a href="/staking" class="active">Staking</a>
+                    <a href="/nft">NFT</a>
+                    <a href="/exchanges">Exchanges</a>
+                    <a href="/aggregator">Aggregator</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Reown Wallet Connect Button -->
+                <div class="wallet-wrapper">
+                    <button class="btn-connect" id="connectWalletBtn">
+                        <i class="fas fa-wallet"></i>
+                        <span id="walletStatus">Connect Wallet</span>
+                    </button>
+                    
+                    <div class="wallet-connected" id="walletConnected" style="display: none;">
+                        <img id="walletIcon" src="" alt="" class="wallet-icon-small">
+                        <span id="walletAddress"></span>
+                        <span id="walletBalance" class="wallet-balance"></span>
+                        <button class="wallet-disconnect" id="disconnectWalletBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Owner Banner (compact) -->
+    <div class="owner-banner" style="padding: 0.5rem 0;">
+        <div class="container">
+            <div class="owner-card" style="padding: 0.5rem 1rem;">
+                <div class="owner-info">
+                    <div class="address-list" style="flex-direction: row; gap: 1rem;">
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-bitcoin"></i>
+                            <code style="font-size: 0.7rem;">bc1ptyyym63gsr6x4nd...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-ethereum"></i>
+                            <code style="font-size: 0.7rem;">0x1F51415288f00e5...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Staking</h1>
+        <p class="page-subtitle">Stake FISHER tokens for 0.13% daily rewards</p>
+        
+        <div class="staking-container">
+            <!-- Staking Card -->
+            <div class="staking-card">
+                <div class="swap-header">
+                    <h3>Stake FISHER</h3>
+                    <span class="apr-badge">APR: 47.45%</span>
+                </div>
+                
+                <div class="staking-input">
+                    <label>Amount to Stake</label>
+                    <div class="amount-input">
+                        <input type="number" id="stakeAmount" placeholder="0.0" value="1000">
+                        <span>FISHER</span>
+                    </div>
+                    <div class="balance" style="margin-top: 0.5rem;">
+                        Available: <span id="availableBalance">0</span> FISHER
+                    </div>
+                </div>
+                
+                <div class="staking-actions">
+                    <button class="btn-primary" style="flex: 1;" onclick="stake()">
+                        <i class="fas fa-lock"></i> Stake
+                    </button>
+                    <button class="btn-secondary" style="flex: 1;" onclick="unstake()">
+                        <i class="fas fa-unlock"></i> Unstake
+                    </button>
+                </div>
+                
+                <div class="staking-info">
+                    <div class="info-row">
+                        <span>Your Staked:</span>
+                        <span id="stakedAmount">0 FISHER</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Earned Rewards:</span>
+                        <span id="earnedRewards">0 FISHER</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Daily Reward Rate:</span>
+                        <span>0.13%</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Est. Daily Earnings:</span>
+                        <span id="dailyEarnings">0 FISHER</span>
+                    </div>
+                </div>
+                
+                <button class="btn-secondary" style="width: 100%; margin-top: 1rem;" onclick="claimRewards()">
+                    <i class="fas fa-gift"></i> Claim Rewards
+                </button>
+            </div>
+            
+            <!-- Staking Stats -->
+            <div>
+                <div class="staking-card">
+                    <h3>Staking Stats</h3>
+                    <div class="staking-info">
+                        <div class="info-row">
+                            <span>Total Staked:</span>
+                            <span id="totalStaked">1,234,567 FISHER</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Total Stakers:</span>
+                            <span id="totalStakers">5,678</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Current APR:</span>
+                            <span>47.45%</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Min. Stake:</span>
+                            <span>100 FISHER</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Unbonding Period:</span>
+                            <span>7 days</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="staking-card">
+                    <h3>Top Stakers</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Address</th>
+                                    <th>Staked</th>
+                                    <th>Rewards</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>0x742d...f44e</td>
+                                    <td>125,000 FISHER</td>
+                                    <td>12,345 FISHER</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>0x1234...6789</td>
+                                    <td>98,000 FISHER</td>
+                                    <td>9,876 FISHER</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>0xabcd...ef01</td>
+                                    <td>76,000 FISHER</td>
+                                    <td>7,654 FISHER</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal" style="display: none;">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Загружается через JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <img src="/images/wallets/walletconnect.svg" alt="WalletConnect" style="height: 24px;">
+                <span>Powered by Reown</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <script src="/js/utils.js"></script>
+    <script src="/js/reown.js"></script>
+    <script src="/js/wallet-connector.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/staking.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

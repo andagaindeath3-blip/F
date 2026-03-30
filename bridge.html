@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridge | Fisher Protocol</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol Bridge - Cross-chain bridge with 10% fee to owner">
+    <meta name="keywords" content="fisher, protocol, bridge, cross-chain, tokens">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Reown (WalletConnect) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/wallet">Wallet</a>
+                    <a href="/swap">Swap</a>
+                    <a href="/bridge" class="active">Bridge</a>
+                    <a href="/mining">Mining</a>
+                    <a href="/staking">Staking</a>
+                    <a href="/nft">NFT</a>
+                    <a href="/exchanges">Exchanges</a>
+                    <a href="/aggregator">Aggregator</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Reown Wallet Connect Button -->
+                <div class="wallet-wrapper">
+                    <button class="btn-connect" id="connectWalletBtn">
+                        <i class="fas fa-wallet"></i>
+                        <span id="walletStatus">Connect Wallet</span>
+                    </button>
+                    
+                    <div class="wallet-connected" id="walletConnected" style="display: none;">
+                        <img id="walletIcon" src="" alt="" class="wallet-icon-small">
+                        <span id="walletAddress"></span>
+                        <span id="walletBalance" class="wallet-balance"></span>
+                        <button class="wallet-disconnect" id="disconnectWalletBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Owner Banner (compact) -->
+    <div class="owner-banner" style="padding: 0.5rem 0;">
+        <div class="container">
+            <div class="owner-card" style="padding: 0.5rem 1rem;">
+                <div class="owner-info">
+                    <div class="address-list" style="flex-direction: row; gap: 1rem;">
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-bitcoin"></i>
+                            <code style="font-size: 0.7rem;">bc1ptyyym63gsr6x4nd...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-ethereum"></i>
+                            <code style="font-size: 0.7rem;">0x1F51415288f00e5...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Cross-Chain Bridge</h1>
+        <p class="page-subtitle">Bridge FISHER to 50+ networks with 10% fee to owner</p>
+        
+        <div class="bridge-container">
+            <!-- Bridge Card -->
+            <div class="bridge-card">
+                <div class="bridge-header">
+                    <h3>Bridge Assets</h3>
+                    <span class="fee-badge">Fee: 10% → Owner</span>
+                </div>
+                
+                <div class="bridge-from">
+                    <label>From</label>
+                    <div class="chain-selector">
+                        <select id="fromChain" onchange="calculateBridge()">
+                            <option value="Fisher" selected>Fisher Protocol</option>
+                            <option value="Ethereum">Ethereum</option>
+                            <option value="BNB Chain">BNB Chain</option>
+                            <option value="Polygon">Polygon</option>
+                            <option value="Arbitrum">Arbitrum</option>
+                            <option value="Optimism">Optimism</option>
+                            <option value="Base">Base</option>
+                            <option value="Solana">Solana</option>
+                            <option value="Avalanche">Avalanche</option>
+                        </select>
+                    </div>
+                    <div class="token-input">
+                        <input type="number" id="bridgeFromAmount" placeholder="0.0" value="100" oninput="calculateBridge()">
+                        <span class="token-symbol">FISHER</span>
+                    </div>
+                </div>
+                
+                <div class="bridge-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="bridge-to">
+                    <label>To</label>
+                    <div class="chain-selector">
+                        <select id="toChain" onchange="calculateBridge()">
+                            <option value="Ethereum">Ethereum</option>
+                            <option value="BNB Chain" selected>BNB Chain</option>
+                            <option value="Polygon">Polygon</option>
+                            <option value="Arbitrum">Arbitrum</option>
+                            <option value="Optimism">Optimism</option>
+                            <option value="Base">Base</option>
+                            <option value="Solana">Solana</option>
+                            <option value="Avalanche">Avalanche</option>
+                        </select>
+                    </div>
+                    <div class="token-input">
+                        <input type="text" id="bridgeToAmount" placeholder="0.0" readonly>
+                        <span class="token-symbol">FISHER</span>
+                    </div>
+                </div>
+                
+                <div class="bridge-address">
+                    <label>Recipient Address</label>
+                    <input type="text" id="recipientAddress" placeholder="Enter address on destination chain">
+                </div>
+                
+                <div class="bridge-info">
+                    <div class="info-row">
+                        <span>Bridge Fee (10%):</span>
+                        <span id="bridgeFee">10 FISHER</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Estimated Time:</span>
+                        <span id="bridgeTime">5-10 minutes</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Network Fee:</span>
+                        <span id="networkFee">≈ $2.50</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Confirmations:</span>
+                        <span id="confirmations">15</span>
+                    </div>
+                    <div class="info-row highlight">
+                        <span>You receive:</span>
+                        <span id="bridgeReceive">90 FISHER</span>
+                    </div>
+                    <div class="info-row owner">
+                        <span>Fee goes to:</span>
+                        <span class="owner-address">0x1F5141...B3Dd8</span>
+                    </div>
+                </div>
+                
+                <button class="btn-primary btn-large" id="bridgeBtn" onclick="executeBridge()">
+                    Connect Wallet to Bridge
+                </button>
+            </div>
+            
+            <!-- Bridges Sidebar -->
+            <div class="bridges-sidebar">
+                <h3>Available Bridges</h3>
+                <div id="bridgesList" class="bridges-list">
+                    <!-- Loaded via JavaScript -->
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Bridge Stats</h3>
+                <div class="swap-info" style="margin-top: 1rem;">
+                    <div class="info-row">
+                        <span>Total bridges:</span>
+                        <span id="totalBridges">50+</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Total volume:</span>
+                        <span id="bridgeVolume">$12.5M</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Avg. time:</span>
+                        <span>8 min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal" style="display: none;">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Загружается через JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <img src="/images/wallets/walletconnect.svg" alt="WalletConnect" style="height: 24px;">
+                <span>Powered by Reown</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <script src="/js/utils.js"></script>
+    <script src="/js/reown.js"></script>
+    <script src="/js/wallet-connector.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/bridge.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

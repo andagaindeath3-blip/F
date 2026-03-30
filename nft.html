@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFT | Fisher Protocol</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol NFT - Unique Fisher NFTs with royalty system">
+    <meta name="keywords" content="fisher, protocol, nft, collectibles, art">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Reown (WalletConnect) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/wallet">Wallet</a>
+                    <a href="/swap">Swap</a>
+                    <a href="/bridge">Bridge</a>
+                    <a href="/mining">Mining</a>
+                    <a href="/staking">Staking</a>
+                    <a href="/nft" class="active">NFT</a>
+                    <a href="/exchanges">Exchanges</a>
+                    <a href="/aggregator">Aggregator</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Reown Wallet Connect Button -->
+                <div class="wallet-wrapper">
+                    <button class="btn-connect" id="connectWalletBtn">
+                        <i class="fas fa-wallet"></i>
+                        <span id="walletStatus">Connect Wallet</span>
+                    </button>
+                    
+                    <div class="wallet-connected" id="walletConnected" style="display: none;">
+                        <img id="walletIcon" src="" alt="" class="wallet-icon-small">
+                        <span id="walletAddress"></span>
+                        <span id="walletBalance" class="wallet-balance"></span>
+                        <button class="wallet-disconnect" id="disconnectWalletBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Owner Banner (compact) -->
+    <div class="owner-banner" style="padding: 0.5rem 0;">
+        <div class="container">
+            <div class="owner-card" style="padding: 0.5rem 1rem;">
+                <div class="owner-info">
+                    <div class="address-list" style="flex-direction: row; gap: 1rem;">
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-bitcoin"></i>
+                            <code style="font-size: 0.7rem;">bc1ptyyym63gsr6x4nd...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-ethereum"></i>
+                            <code style="font-size: 0.7rem;">0x1F51415288f00e5...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">NFT Collection</h1>
+        <p class="page-subtitle">Unique Fisher NFTs with royalty system (10% fee to owner)</p>
+        
+        <!-- NFT Grid -->
+        <div class="nft-grid" id="nftGrid">
+            <!-- NFT 1 -->
+            <div class="nft-card">
+                <div class="nft-image" style="background: linear-gradient(135deg, #6366f1, #ef4444);">
+                    <i class="fas fa-fish"></i>
+                </div>
+                <div class="nft-info">
+                    <div class="nft-name">Fisher Genesis</div>
+                    <div class="nft-description">The first NFT of Fisher Protocol</div>
+                    <div class="nft-price">1,000 FISHER</div>
+                    <div class="nft-attributes">
+                        <span class="attribute"><span class="trait">Rarity:</span> <span class="value">Legendary</span></span>
+                        <span class="attribute"><span class="trait">Edition:</span> <span class="value">1/8</span></span>
+                    </div>
+                    <div class="nft-owner">Owner: 0x1F51...B3Dd8</div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="buyNFT('nft-1')">
+                        Buy for 1,000 FISHER
+                    </button>
+                </div>
+            </div>
+            
+            <!-- NFT 2 -->
+            <div class="nft-card">
+                <div class="nft-image" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="nft-info">
+                    <div class="nft-name">Fisher Gold</div>
+                    <div class="nft-description">Golden Fisher NFT</div>
+                    <div class="nft-price">5,000 FISHER</div>
+                    <div class="nft-attributes">
+                        <span class="attribute"><span class="trait">Rarity:</span> <span class="value">Epic</span></span>
+                        <span class="attribute"><span class="trait">Edition:</span> <span class="value">2/8</span></span>
+                    </div>
+                    <div class="nft-owner">Owner: 0x1F51...B3Dd8</div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="buyNFT('nft-2')">
+                        Buy for 5,000 FISHER
+                    </button>
+                </div>
+            </div>
+            
+            <!-- NFT 3 -->
+            <div class="nft-card">
+                <div class="nft-image" style="background: linear-gradient(135deg, #10b981, #6366f1);">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="nft-info">
+                    <div class="nft-name">Fisher Diamond</div>
+                    <div class="nft-description">Diamond Fisher NFT</div>
+                    <div class="nft-price">10,000 FISHER</div>
+                    <div class="nft-attributes">
+                        <span class="attribute"><span class="trait">Rarity:</span> <span class="value">Mythic</span></span>
+                        <span class="attribute"><span class="trait">Edition:</span> <span class="value">3/8</span></span>
+                    </div>
+                    <div class="nft-owner">Owner: 0x1F51...B3Dd8</div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="buyNFT('nft-3')">
+                        Buy for 10,000 FISHER
+                    </button>
+                </div>
+            </div>
+            
+            <!-- NFT 4 -->
+            <div class="nft-card">
+                <div class="nft-image" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">
+                    <i class="fas fa-dragon"></i>
+                </div>
+                <div class="nft-info">
+                    <div class="nft-name">Fisher Legend</div>
+                    <div class="nft-description">Legendary Fisher NFT</div>
+                    <div class="nft-price">50,000 FISHER</div>
+                    <div class="nft-attributes">
+                        <span class="attribute"><span class="trait">Rarity:</span> <span class="value">Legendary</span></span>
+                        <span class="attribute"><span class="trait">Edition:</span> <span class="value">4/8</span></span>
+                    </div>
+                    <div class="nft-owner">Owner: 0x1F51...B3Dd8</div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="buyNFT('nft-4')">
+                        Buy for 50,000 FISHER
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Create NFT Section -->
+        <div style="margin-top: 3rem;">
+            <h2 class="section-title">Create NFT</h2>
+            <div class="swap-card" style="max-width: 600px; margin: 0 auto;">
+                <div class="staking-input">
+                    <label>NFT Name</label>
+                    <input type="text" class="amount-input" style="width: 100%; padding: 1rem;" placeholder="Enter NFT name">
+                </div>
+                
+                <div class="staking-input">
+                    <label>Description</label>
+                    <textarea class="amount-input" style="width: 100%; padding: 1rem; min-height: 100px;" placeholder="Enter NFT description"></textarea>
+                </div>
+                
+                <div class="staking-input">
+                    <label>Price (FISHER)</label>
+                    <input type="number" class="amount-input" style="width: 100%; padding: 1rem;" placeholder="1000">
+                </div>
+                
+                <div class="staking-input">
+                    <label>Royalty %</label>
+                    <input type="number" class="amount-input" style="width: 100%; padding: 1rem;" placeholder="10" value="10">
+                </div>
+                
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-plus-circle"></i> Create NFT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal" style="display: none;">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Загружается через JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <img src="/images/wallets/walletconnect.svg" alt="WalletConnect" style="height: 24px;">
+                <span>Powered by Reown</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <script src="/js/utils.js"></script>
+    <script src="/js/reown.js"></script>
+    <script src="/js/wallet-connector.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/nft.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "genesis_time": "2026-03-10T00:00:00Z",
+  "chain_id": "FISHER",
+  "initial_height": "1",
+  "app_state": {
+    "accounts": [
+      {
+        "address": "0x1F51415288f00e50161882A7702D8511208B3Dd8",
+        "balance": "10000000"
+      }
+    ]
+  }
+}

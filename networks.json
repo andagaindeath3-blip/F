@@ -1,0 +1,5 @@
+{
+  "evm": ["Ethereum","BSC","Polygon","Avalanche","Fantom","Arbitrum","Optimism"],
+  "solana": ["Solana Mainnet"],
+  "cosmos": ["Cosmos Hub","Osmosis","Juno"]
+}

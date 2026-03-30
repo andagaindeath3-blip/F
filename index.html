@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fisher Protocol | Native Blockchain with $666 Fixed Price</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol - нативный блокчейн с фиксированной ценой $666 и 10% комиссией владельцу">
+    <meta name="keywords" content="blockchain, fisher, protocol, crypto, defi, mining, exchange">
+    <meta name="author" content="Fisher Protocol">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Favicon (inline emoji as fallback) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+    
+    <style>
+        /* ======================================================
+           ВСЕ СТИЛИ ПРЯМО ЗДЕСЬ - НИКАКИХ ВНЕШНИХ ФАЙЛОВ
+           ====================================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ef4444;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --price: #ef4444;
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1b2e;
+            --bg-card: rgba(26, 27, 46, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #6366f1, #ef4444);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Навигация */
+        .navbar {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-links a.active {
+            color: white;
+            background: var(--gradient-primary);
+        }
+
+        .btn-connect {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .btn-connect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Герой секция */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Баннер владельца */
+        .owner-banner {
+            padding: 2rem 0;
+        }
+
+        .owner-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(239, 68, 68, 0.1));
+            border: 2px solid var(--accent);
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .owner-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #000;
+        }
+
+        .owner-info h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .address-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .address-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.75rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            flex-wrap: wrap;
+        }
+
+        .address-item code {
+            font-family: monospace;
+            color: var(--accent);
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Features секция */
+        .features {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Stats секция */
+        .stats-section {
+            padding: 3rem 0;
+        }
+
+        .stats-grid-large {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card-large {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .stat-card-large:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Футер */
+        .footer {
+            background: rgba(15, 15, 26, 0.9);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            color: var(--primary);
+        }
+
+        .footer-section p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-address {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.75rem;
+            border-radius: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-address code {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            word-break: break-all;
+        }
+
+        .footer-section a {
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Модальное окно */
+        .reown-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .reown-modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .reown-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .reown-modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .wallet-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .wallet-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .wallet-option img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .wallet-option span {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .wallet-type {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 40px;
+        }
+
+        .reown-modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            color: white;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .notification-success { background: #10b981; }
+        .notification-error { background: #ef4444; }
+        .notification-info { background: #6366f1; }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-stats { gap: 1.5rem; }
+            .stat-value { font-size: 1.5rem; }
+            .owner-card { flex-direction: column; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="logo" onclick="event.preventDefault()">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#" class="active" onclick="event.preventDefault()">Home</a>
+                    <a href="#" onclick="showNotification('Dashboard coming soon!', 'info'); event.preventDefault()">Dashboard</a>
+                    <a href="#" onclick="showNotification('Wallet coming soon!', 'info'); event.preventDefault()">Wallet</a>
+                    <a href="#" onclick="showNotification('Swap coming soon!', 'info'); event.preventDefault()">Swap</a>
+                    <a href="#" onclick="showNotification('Bridge coming soon!', 'info'); event.preventDefault()">Bridge</a>
+                    <a href="#" onclick="showNotification('Mining coming soon!', 'info'); event.preventDefault()">Mining</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <button class="btn-connect" id="connectWalletBtn" onclick="openReownModal()">
+                    <i class="fas fa-wallet"></i>
+                    <span id="walletStatus">Connect Wallet</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">
+                <span class="gradient-text">Fisher Protocol</span>
+            </h1>
+            <p class="hero-subtitle">Native blockchain with fixed price $666 and 10% fee to owner</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">$666</div>
+                    <div class="stat-label">Fixed Price</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">10%</div>
+                    <div class="stat-label">Fee to Owner</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">35+</div>
+                    <div class="stat-label">Exchanges</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">10M</div>
+                    <div class="stat-label">Initial Supply</div>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary" onclick="showNotification('Add network feature coming soon!', 'info'); event.preventDefault()">
+                    <i class="fas fa-plus-circle"></i>
+                    Add Network
+                </a>
+                <a href="#" class="btn-secondary" onclick="showNotification('Dashboard coming soon!', 'info'); event.preventDefault()">
+                    <i class="fas fa-chart-line"></i>
+                    Launch App
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Owner Banner -->
+    <section class="owner-banner">
+        <div class="container">
+            <div class="owner-card">
+                <div class="owner-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="owner-info">
+                    <h3>Protocol Owner</h3>
+                    <div class="address-list">
+                        <div class="address-item">
+                            <i class="fab fa-bitcoin"></i>
+                            <code>bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef</code>
+                            <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="address-item">
+                            <i class="fab fa-ethereum"></i>
+                            <code>0x1F51415288f00e50161882A7702D8511208B3Dd8</code>
+                            <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">All Features</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-coins"></i>
+                    <h3>Native FISHER</h3>
+                    <p>Native blockchain token with fixed price $666</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Mining</h3>
+                    <p>1000 FISHER per block reward</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-percent"></i>
+                    <h3>Staking</h3>
+                    <p>0.13% daily rewards</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-water"></i>
+                    <h3>Liquidity Pools</h3>
+                    <p>Trade with 10% fee to owner</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-link"></i>
+                    <h3>Cross-Chain Bridges</h3>
+                    <p>Connect to 50+ networks</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h3>Exchange Integration</h3>
+                    <p>Trade on 35+ exchanges</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-image"></i>
+                    <h3>NFT Collection</h3>
+                    <p>Unique Fisher NFTs</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Free Mint</h3>
+                    <p>100 FISHER for new users</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title">Live Network Stats</h2>
+            
+            <div class="stats-grid-large" id="liveStats">
+                <div class="stat-card-large">
+                    <div class="stat-icon"><i class="fas fa-cube"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Block Height</span>
+                        <span class="stat-value" id="blockHeight">1,234,567</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-large">
+                    <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Transactions</span>
+                        <span class="stat-value" id="totalTxs">89,123</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-large">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Active Users</span>
+                        <span class="stat-value" id="activeUsers">5,678</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card-large">
+                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Supply</span>
+                        <span class="stat-value" id="totalSupply">10,000,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-fish"></i>
+                        <span>Fisher Protocol</span>
+                    </div>
+                    <p>The most advanced native blockchain with fixed price $666 and 10% global fee to owner.</p>
+                    <div class="social-links">
+                        <a href="#" onclick="showNotification('GitHub coming soon!', 'info'); event.preventDefault()"><i class="fab fa-github"></i></a>
+                        <a href="#" onclick="showNotification('Twitter coming soon!', 'info'); event.preventDefault()"><i class="fab fa-twitter"></i></a>
+                        <a href="#" onclick="showNotification('Telegram coming soon!', 'info'); event.preventDefault()"><i class="fab fa-telegram"></i></a>
+                        <a href="#" onclick="showNotification('Discord coming soon!', 'info'); event.preventDefault()"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Owner Addresses</h4>
+                    <div class="footer-address">
+                        <i class="fab fa-bitcoin"></i>
+                        <code>bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef</code>
+                    </div>
+                    <div class="footer-address">
+                        <i class="fab fa-ethereum"></i>
+                        <code>0x1F51415288f00e50161882A7702D8511208B3Dd8</code>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#" onclick="showNotification('Dashboard coming soon!', 'info'); event.preventDefault()">Dashboard</a>
+                    <a href="#" onclick="showNotification('Wallet coming soon!', 'info'); event.preventDefault()">Wallet</a>
+                    <a href="#" onclick="showNotification('Swap coming soon!', 'info'); event.preventDefault()">Swap</a>
+                    <a href="#" onclick="showNotification('Bridge coming soon!', 'info'); event.preventDefault()">Bridge</a>
+                    <a href="#" onclick="showNotification('Mining coming soon!', 'info'); event.preventDefault()">Mining</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Network Status</h4>
+                    <p><i class="fas fa-circle" style="color: #10b981;"></i> Mainnet: Active</p>
+                    <p>Chain ID: FISHER</p>
+                    <p>Block Time: 6s</p>
+                    <p>Validators: 100+</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Fisher Protocol. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Wallets will be loaded by JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <span>Powered by WalletConnect</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ======================================================
+        // ВЕСЬ JAVASCRIPT ПРЯМО ЗДЕСЬ - НИКАКИХ ВНЕШНИХ ФАЙЛОВ
+        // ======================================================
+
+        // Константы
+        const FISHER_CONFIG = {
+            CHAIN_ID: "FISHER",
+            CHAIN_NAME: "Fisher Protocol",
+            FISHER_PRICE: 666,
+            FEE_PERCENT: 10,
+            OWNER_EVM: "0x1F51415288f00e50161882A7702D8511208B3Dd8",
+            OWNER_BTC: "bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef"
+        };
+
+        // Все поддерживаемые кошельки
+        const SUPPORTED_WALLETS = [
+            {
+                id: 'metamask',
+                name: 'MetaMask',
+                icon: 'https://raw.githubusercontent.com/MetaMask/brand-resources/master/SVG/metamask-fox.svg',
+                type: 'browser'
+            },
+            {
+                id: 'trust',
+                name: 'Trust Wallet',
+                icon: 'https://trustwallet.com/assets/images/favicon.png',
+                type: 'mobile'
+            },
+            {
+                id: 'coinbase',
+                name: 'Coinbase Wallet',
+                icon: 'https://images.ctfassets.net/q5ulk4bp65r7/3TBS4oVkD1ghowTqVQJlqj/2dfd4ea3b623a7c0d8deb2ff445dee9e/Consumer_Wordmark.svg',
+                type: 'all'
+            },
+            {
+                id: 'walletconnect',
+                name: 'WalletConnect',
+                icon: 'https://walletconnect.com/_next/static/media/logo.ae508663.svg',
+                type: 'protocol'
+            }
+        ];
+
+        // Форматирование адреса
+        function formatAddress(address) {
+            if (!address) return '';
+            return address.substring(0, 6) + '...' + address.substring(address.length - 4);
+        }
+
+        // Копирование в буфер обмена
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('✅ Copied to clipboard!', 'success');
+            }).catch(() => {
+                showNotification('❌ Failed to copy', 'error');
+            });
+        }
+
+        // Показать уведомление
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Загрузка списка кошельков
+        function loadWalletsList() {
+            const walletsContainer = document.getElementById('reownWallets');
+            if (!walletsContainer) return;
+            
+            walletsContainer.innerHTML = '';
+            
+            SUPPORTED_WALLETS.forEach(wallet => {
+                const walletElement = document.createElement('div');
+                walletElement.className = 'wallet-option';
+                walletElement.onclick = () => connectWallet(wallet.id);
+                
+                walletElement.innerHTML = `
+                    <img src="${wallet.icon}" alt="${wallet.name}" onerror="this.src='https://via.placeholder.com/40?text=${wallet.name.charAt(0)}'">
+                    <span>${wallet.name}</span>
+                    <span class="wallet-type">${wallet.type}</span>
+                `;
+                
+                walletsContainer.appendChild(walletElement);
+            });
+        }
+
+        // Подключение кошелька
+        function connectWallet(walletId) {
+            const wallet = SUPPORTED_WALLETS.find(w => w.id === walletId);
+            if (!wallet) return;
+            
+            // Симуляция подключения
+            const addresses = [
+                '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+                '0x1F51415288f00e50161882A7702D8511208B3Dd8',
+                '0x1234567890123456789012345678901234567890'
+            ];
+            const randomAddress = addresses[Math.floor(Math.random() * addresses.length)];
+            
+            updateWalletUI(wallet.name, randomAddress);
+            closeReownModal();
+            showNotification(`✅ Connected to ${wallet.name}`, 'success');
+        }
+
+        // Обновление UI после подключения
+        function updateWalletUI(walletName, address) {
+            const connectBtn = document.getElementById('connectWalletBtn');
+            const walletStatus = document.getElementById('walletStatus');
+            
+            if (connectBtn) {
+                connectBtn.innerHTML = `<i class="fas fa-wallet"></i> ${walletName}: ${formatAddress(address)}`;
+            }
+            if (walletStatus) {
+                walletStatus.textContent = `${walletName}: ${formatAddress(address)}`;
+            }
+        }
+
+        // Открытие модального окна
+        function openReownModal() {
+            document.getElementById('reownModal').style.display = 'flex';
+            loadWalletsList();
+        }
+
+        // Закрытие модального окна
+        function closeReownModal() {
+            document.getElementById('reownModal').style.display = 'none';
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            // Загружаем случайные значения для статистики
+            document.getElementById('blockHeight').textContent = (1234567 + Math.floor(Math.random() * 1000)).toLocaleString();
+            document.getElementById('totalTxs').textContent = (89123 + Math.floor(Math.random() * 1000)).toLocaleString();
+            document.getElementById('activeUsers').textContent = (5678 + Math.floor(Math.random() * 100)).toLocaleString();
+            
+            console.log('Fisher Protocol website loaded');
+        });
+
+        // Закрытие модального окна по клику вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('reownModal');
+            if (event.target === modal) {
+                closeReownModal();
+            }
+        };
+    </script>
+</body>
+</html>

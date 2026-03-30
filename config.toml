@@ -1,0 +1,25 @@
+# Fisher Protocol Node Config
+
+[chain]
+id = "FISHER"
+name = "Fisher Protocol"
+block_time = "6s"
+
+[owner]
+evm = "0x1F51415288f00e50161882A7702D8511208B3Dd8"
+btc = "bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef"
+
+[token]
+name = "FISHER"
+symbol = "FISHER"
+price = 666
+fee = 10
+initial_supply = 10000000
+
+[api]
+port = 8080
+cors_enabled = true
+
+[p2p]
+port = 26656
+max_peers = 50

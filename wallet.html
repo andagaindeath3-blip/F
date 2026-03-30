@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet | Fisher Protocol</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol Wallet - Manage your FISHER tokens">
+    <meta name="keywords" content="fisher, protocol, wallet, crypto, tokens">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Reown (WalletConnect) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/wallet" class="active">Wallet</a>
+                    <a href="/swap">Swap</a>
+                    <a href="/bridge">Bridge</a>
+                    <a href="/mining">Mining</a>
+                    <a href="/staking">Staking</a>
+                    <a href="/nft">NFT</a>
+                    <a href="/exchanges">Exchanges</a>
+                    <a href="/aggregator">Aggregator</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Reown Wallet Connect Button -->
+                <div class="wallet-wrapper">
+                    <button class="btn-connect" id="connectWalletBtn">
+                        <i class="fas fa-wallet"></i>
+                        <span id="walletStatus">Connect Wallet</span>
+                    </button>
+                    
+                    <div class="wallet-connected" id="walletConnected" style="display: none;">
+                        <img id="walletIcon" src="" alt="" class="wallet-icon-small">
+                        <span id="walletAddress"></span>
+                        <span id="walletBalance" class="wallet-balance"></span>
+                        <button class="wallet-disconnect" id="disconnectWalletBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Wallet</h1>
+        <p class="page-subtitle">Manage your FISHER tokens and assets</p>
+        
+        <!-- Owner Wallet Card -->
+        <div class="owner-wallet-card">
+            <h2>Protocol Owner Wallets</h2>
+            <div class="address-list">
+                <div class="address-item large">
+                    <i class="fab fa-bitcoin"></i>
+                    <code>bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef</code>
+                    <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+                <div class="address-item large">
+                    <i class="fab fa-ethereum"></i>
+                    <code>0x1F51415288f00e50161882A7702D8511208B3Dd8</code>
+                    <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Connected Wallet Info -->
+        <div class="wallet-info-card" id="connectedWallet" style="display: none;">
+            <h2>Connected Wallet</h2>
+            <div class="wallet-details">
+                <div class="detail-row">
+                    <span>Address:</span>
+                    <span id="walletAddress"></span>
+                </div>
+                <div class="detail-row">
+                    <span>Balance:</span>
+                    <span id="walletBalance">0 FISHER</span>
+                </div>
+                <div class="detail-row">
+                    <span>Network:</span>
+                    <span>Fisher Protocol (Chain ID: FISHER)</span>
+                </div>
+                <div class="detail-row">
+                    <span>Connected via:</span>
+                    <span id="walletProvider">-</span>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button class="btn-primary" onclick="refreshBalance()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button class="btn-secondary" onclick="disconnectWallet()">
+                    <i class="fas fa-sign-out-alt"></i> Disconnect
+                </button>
+            </div>
+        </div>
+        
+        <!-- Connect Prompt -->
+        <div class="wallet-info-card" id="connectPrompt">
+            <h2>Connect Your Wallet</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Connect your wallet to view your FISHER balance and manage your assets.
+            </p>
+            <button class="btn-primary" onclick="openReownModal()">
+                <i class="fas fa-wallet"></i> Connect Wallet
+            </button>
+        </div>
+        
+        <!-- Free Mint Section -->
+        <div class="free-mint-card">
+            <h2>Free Mint</h2>
+            <p>Get 100 FISHER for free! (one per wallet)</p>
+            <button class="btn-primary" id="freeMintBtn" onclick="freeMint()">
+                <i class="fas fa-gift"></i> Claim 100 FISHER
+            </button>
+        </div>
+        
+        <!-- Assets Table -->
+        <div class="assets-table">
+            <h2>Your Assets</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Balance</th>
+                        <th>Price</th>
+                        <th>Value (USD)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-coins" style="color: var(--primary);"></i>
+                                FISHER
+                            </div>
+                        </td>
+                        <td id="fisherBalance">0</td>
+                        <td>$666</td>
+                        <td id="fisherValue">$0</td>
+                        <td>
+                            <button class="btn-small" onclick="window.location.href='/swap'">Swap</button>
+                            <button class="btn-small" onclick="window.location.href='/bridge'">Bridge</button>
+                            <button class="btn-small" onclick="window.location.href='/staking'">Stake</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fab fa-bitcoin" style="color: #f7931a;"></i>
+                                BTC
+                            </div>
+                        </td>
+                        <td id="btcBalance">0</td>
+                        <td>$60,000</td>
+                        <td id="btcValue">$0</td>
+                        <td>
+                            <button class="btn-small" onclick="window.location.href='/swap'">Swap</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fab fa-ethereum" style="color: #627eea;"></i>
+                                ETH
+                            </div>
+                        </td>
+                        <td id="ethBalance">0</td>
+                        <td>$3,500</td>
+                        <td id="ethValue">$0</td>
+                        <td>
+                            <button class="btn-small" onclick="window.location.href='/swap'">Swap</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Recent Transactions -->
+        <div class="assets-table" style="margin-top: 2rem;">
+            <h2>Recent Transactions</h2>
+            <div class="table-container">
+                <table id="transactionsTable">
+                    <thead>
+                        <tr>
+                            <th>Hash</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsList">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-secondary);">
+                                Connect wallet to view transactions
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal" style="display: none;">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Загружается через JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <img src="/images/wallets/walletconnect.svg" alt="WalletConnect" style="height: 24px;">
+                <span>Powered by Reown</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <script src="/js/utils.js"></script>
+    <script src="/js/reown.js"></script>
+    <script src="/js/wallet-connector.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

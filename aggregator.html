@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aggregator | Fisher Protocol</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol Aggregator - Find the best prices across all DEXs">
+    <meta name="keywords" content="fisher, protocol, aggregator, dex, best price">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Reown (WalletConnect) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/wallet">Wallet</a>
+                    <a href="/swap">Swap</a>
+                    <a href="/bridge">Bridge</a>
+                    <a href="/mining">Mining</a>
+                    <a href="/staking">Staking</a>
+                    <a href="/nft">NFT</a>
+                    <a href="/exchanges">Exchanges</a>
+                    <a href="/aggregator" class="active">Aggregator</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Reown Wallet Connect Button -->
+                <div class="wallet-wrapper">
+                    <button class="btn-connect" id="connectWalletBtn">
+                        <i class="fas fa-wallet"></i>
+                        <span id="walletStatus">Connect Wallet</span>
+                    </button>
+                    
+                    <div class="wallet-connected" id="walletConnected" style="display: none;">
+                        <img id="walletIcon" src="" alt="" class="wallet-icon-small">
+                        <span id="walletAddress"></span>
+                        <span id="walletBalance" class="wallet-balance"></span>
+                        <button class="wallet-disconnect" id="disconnectWalletBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Owner Banner (compact) -->
+    <div class="owner-banner" style="padding: 0.5rem 0;">
+        <div class="container">
+            <div class="owner-card" style="padding: 0.5rem 1rem;">
+                <div class="owner-info">
+                    <div class="address-list" style="flex-direction: row; gap: 1rem;">
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-bitcoin"></i>
+                            <code style="font-size: 0.7rem;">bc1ptyyym63gsr6x4nd...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-ethereum"></i>
+                            <code style="font-size: 0.7rem;">0x1F51415288f00e5...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">DEX Aggregator</h1>
+        <p class="page-subtitle">Find the best prices across all DEXs with 10% fee to owner</p>
+        
+        <!-- Aggregator Interface -->
+        <div class="swap-card" style="max-width: 800px; margin: 0 auto 2rem;">
+            <div class="swap-header">
+                <h3>Find Best Price</h3>
+                <span class="fee-badge">Fee: 10% → Owner</span>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center;">
+                <div>
+                    <label>From</label>
+                    <div class="token-input" style="margin-top: 0.5rem;">
+                        <input type="number" id="aggFromAmount" placeholder="0.0" value="100">
+                        <select id="aggFromToken">
+                            <option value="FISHER" selected>FISHER</option>
+                            <option value="ETH">ETH</option>
+                            <option value="BTC">BTC</option>
+                            <option value="USDT">USDT</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="font-size: 2rem; color: var(--primary); margin-top: 1.5rem;">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div>
+                    <label>To</label>
+                    <div class="token-input" style="margin-top: 0.5rem;">
+                        <input type="text" id="aggToAmount" placeholder="0.0" readonly>
+                        <select id="aggToToken">
+                            <option value="ETH" selected>ETH</option>
+                            <option value="BTC">BTC</option>
+                            <option value="USDT">USDT</option>
+                            <option value="FISHER">FISHER</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" style="width: 100%; margin-top: 2rem;" onclick="findBestPrice()">
+                <i class="fas fa-search"></i> Find Best Price
+            </button>
+        </div>
+        
+        <!-- Best Routes -->
+        <div class="aggregator-container">
+            <!-- Swap Routes -->
+            <div class="aggregator-card">
+                <div class="aggregator-header">
+                    <h3>Best Swap Routes</h3>
+                    <span class="fee-badge">10% fee</span>
+                </div>
+                
+                <div class="aggregator-routes" id="swapRoutes">
+                    <!-- Route 1 -->
+                    <div class="route-card selected">
+                        <div class="route-header">
+                            <span class="route-aggregator">1inch</span>
+                            <span class="route-price">0.0171 ETH</span>
+                        </div>
+                        <div class="route-details">
+                            <span>Fee: 0.1%</span>
+                            <span>Our fee: 10%</span>
+                            <span>Gas: $2.50</span>
+                        </div>
+                        <div class="route-path">
+                            Path: FISHER → ETH (via Uniswap)
+                        </div>
+                    </div>
+                    
+                    <!-- Route 2 -->
+                    <div class="route-card">
+                        <div class="route-header">
+                            <span class="route-aggregator">ParaSwap</span>
+                            <span class="route-price">0.0170 ETH</span>
+                        </div>
+                        <div class="route-details">
+                            <span>Fee: 0.1%</span>
+                            <span>Our fee: 10%</span>
+                            <span>Gas: $2.30</span>
+                        </div>
+                        <div class="route-path">
+                            Path: FISHER → ETH (via SushiSwap)
+                        </div>
+                    </div>
+                    
+                    <!-- Route 3 -->
+                    <div class="route-card">
+                        <div class="route-header">
+                            <span class="route-aggregator">OpenOcean</span>
+                            <span class="route-price">0.0169 ETH</span>
+                        </div>
+                        <div class="route-details">
+                            <span>Fee: 0.1%</span>
+                            <span>Our fee: 10%</span>
+                            <span>Gas: $2.40</span>
+                        </div>
+                        <div class="route-path">
+                            Path: FISHER → ETH (via Curve)
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="executeBestSwap()">
+                    Swap with Best Route
+                </button>
+            </div>
+            
+            <!-- Bridge Routes -->
+            <div class="aggregator-card">
+                <div class="aggregator-header">
+                    <h3>Best Bridge Routes</h3>
+                    <span class="fee-badge">10% fee</span>
+                </div>
+                
+                <div class="aggregator-routes" id="bridgeRoutes">
+                    <!-- Route 1 -->
+                    <div class="route-card selected">
+                        <div class="route-header">
+                            <span class="route-aggregator">LI.FI</span>
+                            <span class="route-price">90 FISHER</span>
+                        </div>
+                        <div class="route-details">
+                            <span>Fee: 0.1%</span>
+                            <span>Our fee: 10%</span>
+                            <span>Time: 5 min</span>
+                        </div>
+                        <div class="route-path">
+                            Path: Fisher → Ethereum (via Hop)
+                        </div>
+                    </div>
+                    
+                    <!-- Route 2 -->
+                    <div class="route-card">
+                        <div class="route-header">
+                            <span class="route-aggregator">Rango</span>
+                            <span class="route-price">89.5 FISHER</span>
+                        </div>
+                        <div class="route-details">
+                            <span>Fee: 0.1%</span>
+                            <span>Our fee: 10%</span>
+                            <span>Time: 3 min</span>
+                        </div>
+                        <div class="route-path">
+                            Path: Fisher → BNB Chain (via Celer)
+                        </div>
+                    </div>
+                    
+                    <!-- Route 3 -->
+                    <div class="route-card">
+                        <div class="route-header">
+                            <span class="route-aggregator">Socket</span>
+                            <span class="route-price">89.0 FISHER</span>
+                        </div>
+                        <div class="route-details">
+                            <span>Fee: 0.1%</span>
+                            <span>Our fee: 10%</span>
+                            <span>Time: 7 min</span>
+                        </div>
+                        <div class="route-path">
+                            Path: Fisher → Polygon (via Connext)
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="executeBestBridge()">
+                    Bridge with Best Route
+                </button>
+            </div>
+        </div>
+        
+        <!-- Fisher Aggregator Stats -->
+        <div style="margin-top: 2rem;">
+            <h2 class="section-title">Fisher Aggregator Stats</h2>
+            <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="stats-card">
+                    <div class="stats-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stats-content">
+                        <span class="stats-label">Total Volume</span>
+                        <span class="stats-number">$12.5M</span>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon"><i class="fas fa-swap"></i></div>
+                    <div class="stats-content">
+                        <span class="stats-label">Total Swaps</span>
+                        <span class="stats-number">45,678</span>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon"><i class="fas fa-link"></i></div>
+                    <div class="stats-content">
+                        <span class="stats-label">Total Bridges</span>
+                        <span class="stats-number">12,345</span>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon"><i class="fas fa-coins"></i></div>
+                    <div class="stats-content">
+                        <span class="stats-label">Owner Earnings</span>
+                        <span class="stats-number">1.2M FISHER</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal" style="display: none;">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Загружается через JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <img src="/images/wallets/walletconnect.svg" alt="WalletConnect" style="height: 24px;">
+                <span>Powered by Reown</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <script src="/js/utils.js"></script>
+    <script src="/js/reown.js"></script>
+    <script src="/js/wallet-connector.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/aggregator.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

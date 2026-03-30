@@ -1,0 +1,117 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "main.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "FISHER_mainnet.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "fisher-cosmos-full.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "block.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "blockchain.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "genesis-only.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "genesis-block.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "mint-10million.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Открыть файл",
+            "type": "go",
+            "request": "launch",
+            "mode": "exec",
+            "program": "one-time-send.go",
+            "args": ["open", "file.txt"]
+        }
+    ]
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mining | Fisher Protocol</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="Fisher Protocol Mining - Mine FISHER tokens with 1000 FISHER block reward">
+    <meta name="keywords" content="fisher, protocol, mining, pow, blockchain">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Reown (WalletConnect) CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Fisher Protocol</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/wallet">Wallet</a>
+                    <a href="/swap">Swap</a>
+                    <a href="/bridge">Bridge</a>
+                    <a href="/mining" class="active">Mining</a>
+                    <a href="/staking">Staking</a>
+                    <a href="/nft">NFT</a>
+                    <a href="/exchanges">Exchanges</a>
+                    <a href="/aggregator">Aggregator</a>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Reown Wallet Connect Button -->
+                <div class="wallet-wrapper">
+                    <button class="btn-connect" id="connectWalletBtn">
+                        <i class="fas fa-wallet"></i>
+                        <span id="walletStatus">Connect Wallet</span>
+                    </button>
+                    
+                    <div class="wallet-connected" id="walletConnected" style="display: none;">
+                        <img id="walletIcon" src="" alt="" class="wallet-icon-small">
+                        <span id="walletAddress"></span>
+                        <span id="walletBalance" class="wallet-balance"></span>
+                        <button class="wallet-disconnect" id="disconnectWalletBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Owner Banner (compact) -->
+    <div class="owner-banner" style="padding: 0.5rem 0;">
+        <div class="container">
+            <div class="owner-card" style="padding: 0.5rem 1rem;">
+                <div class="owner-info">
+                    <div class="address-list" style="flex-direction: row; gap: 1rem;">
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-bitcoin"></i>
+                            <code style="font-size: 0.7rem;">bc1ptyyym63gsr6x4nd...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="address-item" style="padding: 0.25rem 0.75rem;">
+                            <i class="fab fa-ethereum"></i>
+                            <code style="font-size: 0.7rem;">0x1F51415288f00e5...</code>
+                            <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="page-title">Mining</h1>
+        <p class="page-subtitle">Mine FISHER tokens with 1000 FISHER block reward</p>
+        
+        <div class="mining-container">
+            <!-- Mining Stats Card -->
+            <div>
+                <div class="mining-stats-card">
+                    <h3>Network Mining Stats</h3>
+                    <div class="mining-stats-grid">
+                        <div class="mining-stat">
+                            <span class="label">Block Reward</span>
+                            <span class="value">1,000 FISHER</span>
+                        </div>
+                        <div class="mining-stat">
+                            <span class="label">Current Difficulty</span>
+                            <span class="value" id="miningDifficulty">4</span>
+                        </div>
+                        <div class="mining-stat">
+                            <span class="label">Network Hashrate</span>
+                            <span class="value" id="networkHashrate">1.2 TH/s</span>
+                        </div>
+                        <div class="mining-stat">
+                            <span class="label">Blocks Mined</span>
+                            <span class="value" id="blocksMined">1,234</span>
+                        </div>
+                        <div class="mining-stat">
+                            <span class="label">Next Halving</span>
+                            <span class="value">210,000 blocks</span>
+                        </div>
+                        <div class="mining-stat">
+                            <span class="label">Time to next block</span>
+                            <span class="value">~6s</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Owner BTC Mining Card -->
+                <div class="mining-info">
+                    <h4><i class="fab fa-bitcoin"></i> Real Bitcoin Mining for Owner</h4>
+                    <p>All Bitcoin mining rewards go to the protocol owner:</p>
+                    <div class="btc-address">
+                        bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef
+                        <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                    <div style="display: flex; gap: 2rem; margin-top: 1rem;">
+                        <div>
+                            <span style="color: var(--text-secondary);">BTC Balance:</span>
+                            <span style="color: #f7931a; font-weight: 600; margin-left: 0.5rem;">3.125 BTC</span>
+                        </div>
+                        <div>
+                            <span style="color: var(--text-secondary);">Blocks Found:</span>
+                            <span style="color: #f7931a; font-weight: 600; margin-left: 0.5rem;">127</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mining Pool Connection -->
+                <div class="mining-stats-card">
+                    <h3>Mining Pool Connection</h3>
+                    <div class="connection-info" style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 1.5rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="color: var(--text-secondary); margin-bottom: 0.25rem;">Pool URL:</div>
+                            <code style="background: rgba(0,0,0,0.5); padding: 0.5rem 1rem; border-radius: 40px; display: inline-block;">
+                                stratum+tcp://pool.fisherprotocol.com:3333
+                            </code>
+                            <button class="copy-btn" onclick="copyToClipboard('stratum+tcp://pool.fisherprotocol.com:3333')">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <div style="color: var(--text-secondary); margin-bottom: 0.25rem;">Worker Format:</div>
+                            <code style="background: rgba(0,0,0,0.5); padding: 0.5rem 1rem; border-radius: 40px;">
+                                YOUR_FISHER_WALLET.WorkerName
+                            </code>
+                        </div>
+                        
+                        <div>
+                            <div style="color: var(--text-secondary); margin-bottom: 0.25rem;">Password:</div>
+                            <code style="background: rgba(0,0,0,0.5); padding: 0.5rem 1rem; border-radius: 40px;">
+                                x
+                            </code>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Supported Mining Software</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                            <div style="background: rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-cog" style="color: var(--primary);"></i>
+                                <div style="font-size: 0.8rem; margin-top: 0.25rem;">LOLMiner</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-cog" style="color: var(--primary);"></i>
+                                <div style="font-size: 0.8rem; margin-top: 0.25rem;">T-Rex</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-cog" style="color: var(--primary);"></i>
+                                <div style="font-size: 0.8rem; margin-top: 0.25rem;">GMiner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Your Mining Stats -->
+            <div>
+                <div class="mining-stats-card" id="yourMining" style="display: none;">
+                    <h3>Your Mining Stats</h3>
+                    
+                    <div class="mining-stats-grid">
+                        <div class="mining-stat">
+                            <span class="label">Your Hashrate</span>
+                            <span class="value" id="yourHashrate">0 MH/s</span>
+                        </div>
+                        <div class="mining-stat">
+                            <span class="label">Workers</span>
+                            <span class="value" id="yourWorkers">0</span>
+                        </div>
+                        <div class="mining-stat">
+                            <span class="label">Blocks Found</span>
+                            <span class="value" id="yourBlocks">0</span>
+                        </div>
+                        <div class="mining-stat">
+                            <span class="label">Total Earned</span>
+                            <span class="value" id="yourEarned">0 FISHER</span>
+                        </div>
+                    </div>
+                    
+                    <div class="workers-list">
+                        <h4>Your Workers</h4>
+                        <div id="workersContainer"></div>
+                        <button class="add-worker" onclick="addWorker()">
+                            <i class="fas fa-plus"></i> Add Worker
+                        </button>
+                    </div>
+                    
+                    <button class="btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="startMining()">
+                        <i class="fas fa-play"></i> Start Mining
+                    </button>
+                </div>
+                
+                <!-- Top Miners -->
+                <div class="mining-stats-card">
+                    <h3>Top Miners</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Miner</th>
+                                    <th>Hashrate</th>
+                                    <th>Blocks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>0x742d...f44e</td>
+                                    <td>125.4 MH/s</td>
+                                    <td>342</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>0x1234...6789</td>
+                                    <td>98.2 MH/s</td>
+                                    <td>267</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>0xabcd...ef01</td>
+                                    <td>76.8 MH/s</td>
+                                    <td>189</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>0x9876...5432</td>
+                                    <td>54.3 MH/s</td>
+                                    <td>145</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>0x5678...1234</td>
+                                    <td>42.1 MH/s</td>
+                                    <td>98</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Recent Blocks -->
+                <div class="mining-stats-card">
+                    <h3>Recent Blocks</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Height</th>
+                                    <th>Miner</th>
+                                    <th>Reward</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1,234,567</td>
+                                    <td>0x742d...f44e</td>
+                                    <td>1,000 FISHER</td>
+                                    <td>6s ago</td>
+                                </tr>
+                                <tr>
+                                    <td>#1,234,566</td>
+                                    <td>0x1234...6789</td>
+                                    <td>1,000 FISHER</td>
+                                    <td>12s ago</td>
+                                </tr>
+                                <tr>
+                                    <td>#1,234,565</td>
+                                    <td>0xabcd...ef01</td>
+                                    <td>1,000 FISHER</td>
+                                    <td>18s ago</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reown Modal -->
+    <div id="reownModal" class="reown-modal" style="display: none;">
+        <div class="reown-modal-content">
+            <div class="reown-modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="close-modal" onclick="closeReownModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reown-modal-body" id="reownWallets">
+                <!-- Загружается через JavaScript -->
+            </div>
+            <div class="reown-modal-footer">
+                <img src="/images/wallets/walletconnect.svg" alt="WalletConnect" style="height: 24px;">
+                <span>Powered by Reown</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    
+    <script src="/js/utils.js"></script>
+    <script src="/js/reown.js"></script>
+    <script src="/js/wallet-connector.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/mining.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

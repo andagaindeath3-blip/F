@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquidity Pools - FISHER PROTOCOL MAX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/modal@2.6.2/dist/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3wallet@1.9.0/dist/index.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Owner Banner -->
+    <div class="owner-banner">
+        <span class="price-666">$666 FIXED</span>
+        <span class="fee-badge">10% FEE TO OWNER</span>
+        <div class="owner-addresses">
+            <div class="address-item">
+                <i class="fab fa-bitcoin"></i>
+                <span class="address-truncated">bc1ptyyym63gsr6x4nd...</span>
+                <button class="copy-btn" onclick="copyToClipboard('bc1ptyyym63gsr6x4ndgfqsq34gv6a6s7t439546t7z9ydg4xjefxwcqg263ef')">
+                    <i class="far fa-copy"></i>
+                </button>
+            </div>
+            <div class="address-item">
+                <i class="fab fa-ethereum"></i>
+                <span class="address-truncated">0x1F51415288f00e5...</span>
+                <button class="copy-btn" onclick="copyToClipboard('0x1F51415288f00e50161882A7702D8511208B3Dd8')">
+                    <i class="far fa-copy"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-fish"></i>
+            <span>FISHER PROTOCOL MAX</span>
+        </div>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/pools.html" class="active">Pools</a>
+            <a href="/bridge.html">Bridge</a>
+            <a href="/swap.html">Swap</a>
+            <a href="/mining.html">Mining</a>
+            <a href="/wallet.html">Wallet</a>
+            <a href="/api.html">API</a>
+        </div>
+        <div class="wallet-container">
+            <button class="wallet-connect" id="connect-wallet-btn" onclick="connectWallet()">
+                <i class="fas fa-wallet"></i>
+                <span id="wallet-status">Connect Wallet</span>
+            </button>
+            <div class="wallet-info" id="wallet-info" style="display: none;">
+                <span id="wallet-address"></span>
+                <span id="wallet-balance"></span>
+                <button class="wallet-disconnect" onclick="disconnectWallet()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1 class="page-title">Liquidity Pools</h1>
+        <p class="page-subtitle">All pools have 10% fee that goes to the owner</p>
+        
+        <!-- Pool Filters -->
+        <div class="pool-filters">
+            <button class="filter-btn active" onclick="filterPools('all')">All Pools</button>
+            <button class="filter-btn" onclick="filterPools('evm')">EVM</button>
+            <button class="filter-btn" onclick="filterPools('bitcoin')">Bitcoin</button>
+            <button class="filter-btn" onclick="filterPools('cosmos')">Cosmos</button>
+            <button class="filter-btn" onclick="filterPools('other')">Other</button>
+        </div>
+        
+        <!-- Pools Grid -->
+        <div class="pools-grid" id="pools">
+            <!-- Loaded via JavaScript -->
+        </div>
+    </div>
+
+    <script src="reown.js"></script>
+    <script src="script.js"></script>
+    <script src="web3.js"></script>
+</body>
+</html>

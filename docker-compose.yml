@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  fisher-node:
+    build: .
+    container_name: fisher-protocol
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    volumes:
+      - fisher-data:/app/data
+    networks:
+      - fisher-net
+
+volumes:
+  fisher-data:
+
+networks:
+  fisher-net:
+    driver: bridge
